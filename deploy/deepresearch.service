@@ -1,0 +1,18 @@
+[Unit]
+Description=LangChain Deep Researcher Backend
+After=network.target
+
+[Service]
+WorkingDirectory=/srv/deepresearch/backend
+EnvironmentFile=/srv/deepresearch/backend/.env
+ExecStart=/srv/deepresearch/backend/.venv/bin/gunicorn main:app \
+  --workers 2 \
+  --worker-class uvicorn.workers.UvicornWorker \
+  --bind 127.0.0.1:8000 \
+  --chdir /srv/deepresearch/backend/src \
+  --timeout 600
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

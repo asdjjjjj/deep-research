@@ -1,0 +1,15 @@
+backend/notes/
+backend/src/notes/
+backend/.venv/
+deploy/deepresearch.env
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.production
+__pycache__/
+*.pyc
+*.log
+.env
+
+# IDE
+.idea/
